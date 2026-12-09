@@ -1,0 +1,54 @@
+/* Append at the VERY END of EntranceScene.css. Desktop remains unchanged. */
+.mobile-gate-guards { display: none; }
+
+@media (max-width: 600px) {
+    .mobile-gate-guards {
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+        display: block;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .mobile-gate-robot {
+        position: absolute;
+        top: 50%;
+        width: auto;
+        height: clamp(145px, 24vh, 205px);
+        max-width: 27vw;
+        object-fit: contain;
+        opacity: .96;
+        filter: drop-shadow(0 0 7px #55cfff66) drop-shadow(0 9px 9px #000b) brightness(.88) saturate(.9);
+        transform: translateY(-43%);
+        transform-origin: 50% 80%;
+        animation: mobile-guard-idle 3.8s ease-in-out infinite;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .mobile-gate-robot-left {
+        left: 1%;
+        animation-delay: -.8s;
+    }
+
+    .mobile-gate-robot-right {
+        right: 1%;
+        animation-delay: -2.1s;
+    }
+
+    @keyframes mobile-guard-idle {
+        0%, 100% { transform: translateY(-43%) rotate(0deg); }
+        50% { transform: translateY(calc(-43% - 3px)) rotate(.7deg); }
+    }
+
+    /* Keep the existing hidden gate button clickable above the robots. */
+    .gate-lock-hotspot { z-index: 5; }
+}
+
+@media (max-width: 380px) {
+    .mobile-gate-robot {
+        height: clamp(130px, 21vh, 165px);
+        max-width: 26vw;
+    }
+}

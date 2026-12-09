@@ -1,0 +1,1516 @@
+/* ==========================================
+   MUDASSIR — 3D ROBOTIC BIRTHDAY FINALE
+========================================== */
+
+.birthday-finale {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: #020711;
+    color: #eafaff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    perspective: 1200px;
+    perspective-origin: 50% 45%;
+}
+
+.birthday-finale.finale-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ==========================================
+   ORIGINAL IMAGE SLIDE
+========================================== */
+
+.finale-image {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    transform-origin: center center;
+    transition:
+        transform 1.1s cubic-bezier(.2, .75, .25, 1),
+        opacity 0.9s ease,
+        filter 1s ease;
+}
+
+.finale-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg,
+            rgba(0, 5, 15, .18),
+            transparent 48%,
+            rgba(0, 5, 15, .35));
+}
+
+.image-visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.image-zoom-out {
+    opacity: 0;
+    transform: scale(1.65);
+    filter: brightness(.3) blur(5px);
+    pointer-events: none;
+}
+
+/* ==========================================
+   VIDEO WORLD
+========================================== */
+
+.finale-video-world {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 50%, #12304d, #030914 72%);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.72) translateZ(-150px);
+    transform-origin: center center;
+    transition:
+        opacity 1s ease,
+        transform 1.1s cubic-bezier(.2, .75, .25, 1),
+        visibility 1s ease;
+}
+
+.video-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateZ(0);
+    pointer-events: auto;
+}
+
+.video-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.7) translateZ(-180px);
+    pointer-events: none;
+}
+
+.finale-celebration-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.video-dark-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(0, 5, 15, .5), transparent 38%),
+        linear-gradient(0deg, rgba(0, 5, 15, .7), transparent 45%),
+        radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, .35));
+}
+
+/* ==========================================
+   ROBOTIC DECORATIONS
+========================================== */
+
+.holo-ring {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 73%;
+    border: 1px solid rgba(0, 204, 255, .45);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+    pointer-events: none;
+}
+
+.holo-ring-one {
+    width: min(70vw, 800px);
+    height: min(70vw, 800px);
+    animation: ringRotate 18s linear infinite;
+    box-shadow: 0 0 25px rgba(0, 191, 255, .15);
+}
+
+.holo-ring-two {
+    width: min(50vw, 560px);
+    height: min(50vw, 560px);
+    border-style: dashed;
+    animation: ringRotateReverse 24s linear infinite;
+}
+
+.holo-platform {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: -24%;
+    width: 75%;
+    height: 40%;
+    border-radius: 50%;
+    transform: translateX(-50%) rotateX(72deg);
+    background: radial-gradient(ellipse, rgba(0, 191, 255, .22), transparent 68%);
+    border: 1px solid rgba(0, 204, 255, .25);
+    box-shadow: 0 0 80px rgba(0, 174, 255, .16);
+}
+
+@keyframes ringRotate {
+    to {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg);
+    }
+}
+
+@keyframes ringRotateReverse {
+    to {
+        transform: translate(-50%, -50%) rotateX(75deg) rotateZ(-360deg);
+    }
+}
+
+.decoration-orb {
+    position: absolute;
+    z-index: 3;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #5eeaff;
+    box-shadow: 0 0 12px #00cfff, 0 0 35px #00aaff;
+    animation: orbFloat 4s ease-in-out infinite;
+}
+
+.orb-one {
+    left: 15%;
+    top: 35%;
+}
+
+.orb-two {
+    right: 17%;
+    top: 45%;
+    animation-delay: -1.5s;
+}
+
+.orb-three {
+    left: 65%;
+    top: 22%;
+    animation-delay: -2.5s;
+}
+
+@keyframes orbFloat {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(15px, -28px, 30px);
+    }
+}
+
+.floating-icon {
+    position: absolute;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(104, 226, 255, .35);
+    border-radius: 12px;
+    color: #a6efff;
+    background: rgba(0, 32, 58, .65);
+    box-shadow: 0 0 25px rgba(0, 195, 255, .2);
+    backdrop-filter: blur(10px);
+    animation: iconHover 4s ease-in-out infinite;
+}
+
+.floating-icon-one {
+    left: 8%;
+    top: 40%;
+}
+
+.floating-icon-two {
+    right: 9%;
+    top: 34%;
+    animation-delay: -1.3s;
+}
+
+.floating-icon-three {
+    right: 22%;
+    top: 70%;
+    animation-delay: -2.3s;
+}
+
+@keyframes iconHover {
+
+    0%,
+    100% {
+        transform: translateY(0) rotateY(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotateY(25deg);
+    }
+}
+
+.robot-stage-label {
+    position: absolute;
+    z-index: 5;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: max-content;
+    max-width: 90%;
+    color: #bcefff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #00bfff;
+}
+
+.live-dot,
+.finale-mode-indicator>span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #25ffae;
+    box-shadow: 0 0 12px #25ffae;
+    animation: livePulse 1.2s infinite;
+}
+
+@keyframes livePulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+/* ==========================================
+   HUMANOID ROBOT LAYER
+========================================== */
+
+.waiter-robot-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+.waiter-robot {
+    position: absolute;
+    bottom: 8%;
+    width: 150px;
+    height: 360px;
+    transform-style: preserve-3d;
+    transform: scale(.85);
+    animation: robotWalkAcross 17s linear infinite;
+    animation-delay: var(--robot-delay);
+}
+
+.robot-left {
+    left: -190px;
+    --walk-direction: 1;
+}
+
+.robot-right {
+    right: -190px;
+    --walk-direction: -1;
+    animation-name: robotWalkBack;
+}
+
+.robot-2 {
+    bottom: 5%;
+    transform: scale(.72);
+}
+
+.robot-3 {
+    bottom: 4%;
+    transform: scale(.65);
+    animation-duration: 22s;
+}
+
+@keyframes robotWalkAcross {
+    0% {
+        left: -190px;
+    }
+
+    45% {
+        left: 45%;
+    }
+
+    100% {
+        left: 110%;
+    }
+}
+
+@keyframes robotWalkBack {
+    0% {
+        right: -190px;
+    }
+
+    45% {
+        right: 45%;
+    }
+
+    100% {
+        right: 110%;
+    }
+}
+
+.robot-body {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: robotBodyBob .65s ease-in-out infinite alternate;
+}
+
+@keyframes robotBodyBob {
+    from {
+        transform: translateY(0) rotateY(-5deg);
+    }
+
+    to {
+        transform: translateY(-5px) rotateY(5deg);
+    }
+}
+
+/* Metallic head */
+
+.robot-head {
+    position: absolute;
+    top: 4px;
+    left: 43px;
+    width: 66px;
+    height: 64px;
+    border-radius: 19px 19px 22px 22px;
+    border: 2px solid #9bc5d7;
+    background: linear-gradient(135deg, #f2fbff, #8ba8b8 45%, #263d50 100%);
+    box-shadow:
+        inset -8px -5px 12px rgba(0, 0, 0, .5),
+        inset 5px 5px 10px rgba(255, 255, 255, .65),
+        8px 9px 15px rgba(0, 0, 0, .4);
+    transform: translateZ(18px);
+}
+
+.robot-face {
+    position: absolute;
+    inset: 17px 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #071827, #102e43);
+    box-shadow: inset 0 0 12px #00101d;
+}
+
+.robot-eye {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #41eaff;
+    box-shadow: 0 0 7px #00d9ff, 0 0 17px #00aaff;
+    animation: eyeBlink 4s infinite;
+}
+
+@keyframes eyeBlink {
+
+    0%,
+    46%,
+    50%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    48% {
+        transform: scaleY(.1);
+    }
+}
+
+.robot-mouth {
+    position: absolute;
+    bottom: 5px;
+    width: 16px;
+    height: 2px;
+    border-radius: 3px;
+    background: #49dfff;
+    box-shadow: 0 0 7px #00bfff;
+}
+
+.robot-ear {
+    position: absolute;
+    top: 22px;
+    width: 8px;
+    height: 19px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #344c60, #d7eaf4);
+}
+
+.robot-ear-left {
+    left: -7px;
+}
+
+.robot-ear-right {
+    right: -7px;
+}
+
+.robot-head-light {
+    position: absolute;
+    top: 5px;
+    left: 26px;
+    width: 12px;
+    height: 4px;
+    border-radius: 5px;
+    background: #47edff;
+    box-shadow: 0 0 10px #00dfff;
+}
+
+.robot-antenna {
+    position: absolute;
+    top: -15px;
+    left: 74px;
+    width: 3px;
+    height: 17px;
+    background: #9bc5d7;
+}
+
+.robot-antenna span {
+    position: absolute;
+    top: -5px;
+    left: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #48edff;
+    box-shadow: 0 0 13px #00dfff;
+}
+
+.robot-neck {
+    position: absolute;
+    top: 65px;
+    left: 67px;
+    width: 22px;
+    height: 16px;
+    background: linear-gradient(90deg, #243d50, #e1f3ff, #344e61);
+    border-radius: 5px;
+}
+
+/* Torso */
+
+.robot-torso {
+    position: absolute;
+    top: 78px;
+    left: 30px;
+    width: 90px;
+    height: 112px;
+    border-radius: 24px 24px 16px 16px;
+    border: 2px solid #a8c8d8;
+    background: linear-gradient(110deg, #f1f8fc, #809aaa 35%, #233c50 80%, #a5c1d1);
+    box-shadow:
+        inset 7px 0 12px rgba(255, 255, 255, .4),
+        inset -8px -8px 15px rgba(0, 0, 0, .55),
+        10px 14px 20px rgba(0, 0, 0, .35);
+    transform: translateZ(14px);
+}
+
+.robot-chest-light {
+    position: absolute;
+    top: 10px;
+    left: 38px;
+    width: 12px;
+    height: 5px;
+    border-radius: 5px;
+    background: #3beaff;
+    box-shadow: 0 0 12px #00dfff;
+}
+
+.robot-chest-screen {
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    width: 48px;
+    height: 31px;
+    border: 1px solid #59dfff;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #071c2b, #14516b);
+    color: #8df3ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 6px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 0 12px rgba(0, 213, 255, .35);
+}
+
+.robot-chest-screen i {
+    width: 22px;
+    height: 2px;
+    background: #35eaff;
+    box-shadow: 0 0 7px #00dfff;
+}
+
+.robot-chest-lines {
+    position: absolute;
+    bottom: 10px;
+    left: 27px;
+    width: 35px;
+    height: 3px;
+    border-radius: 4px;
+    background: #42dcff;
+    box-shadow: 0 0 9px #00bfff;
+}
+
+/* Arms and joints */
+
+.robot-arm {
+    position: absolute;
+    top: 82px;
+    width: 30px;
+    height: 108px;
+    transform-style: preserve-3d;
+}
+
+.robot-arm-left {
+    left: 9px;
+    transform-origin: 15px 12px;
+    animation: armSwingLeft .65s ease-in-out infinite alternate;
+}
+
+.robot-arm-right {
+    right: 9px;
+    transform-origin: 15px 12px;
+    animation: armSwingRight .65s ease-in-out infinite alternate;
+}
+
+@keyframes armSwingLeft {
+    from {
+        transform: rotateZ(10deg);
+    }
+
+    to {
+        transform: rotateZ(-13deg);
+    }
+}
+
+@keyframes armSwingRight {
+    from {
+        transform: rotateZ(-8deg);
+    }
+
+    to {
+        transform: rotateZ(10deg);
+    }
+}
+
+.robot-upper-arm,
+.robot-lower-arm {
+    position: absolute;
+    left: 9px;
+    width: 13px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #344b5c, #e5f5ff, #536e80);
+    box-shadow: inset 2px 0 3px rgba(255, 255, 255, .4);
+}
+
+.robot-upper-arm {
+    top: 7px;
+    height: 43px;
+}
+
+.robot-lower-arm {
+    top: 56px;
+    height: 40px;
+}
+
+.robot-elbow,
+.robot-hand {
+    position: absolute;
+    left: 6px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #effaff, #526b7b 65%, #172b3d);
+    border: 1px solid #9cc7da;
+}
+
+.robot-elbow {
+    top: 43px;
+}
+
+.robot-hand {
+    top: 89px;
+    width: 23px;
+    height: 22px;
+    border-radius: 7px;
+}
+
+/* Waist and legs */
+
+.robot-waist {
+    position: absolute;
+    top: 185px;
+    left: 43px;
+    width: 65px;
+    height: 23px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #263e50, #c6dce8, #263e50);
+    border: 1px solid #91b8cb;
+}
+
+.robot-leg {
+    position: absolute;
+    top: 203px;
+    width: 34px;
+    height: 145px;
+    transform-origin: 50% 8px;
+    transform-style: preserve-3d;
+}
+
+.robot-leg-left {
+    left: 42px;
+    animation: legWalk .65s ease-in-out infinite alternate;
+}
+
+.robot-leg-right {
+    right: 42px;
+    animation: legWalk .65s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes legWalk {
+    from {
+        transform: rotateX(-18deg);
+    }
+
+    to {
+        transform: rotateX(18deg);
+    }
+}
+
+.robot-thigh {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 26px;
+    height: 53px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #31495a, #d4e7f1, #536c7c);
+    border: 1px solid #9dbbcb;
+}
+
+.robot-knee {
+    position: absolute;
+    top: 47px;
+    left: 6px;
+    width: 23px;
+    height: 22px;
+    border-radius: 7px;
+    background: radial-gradient(circle at 30% 20%, #f2fbff, #425b6d);
+    border: 1px solid #9fc5d6;
+}
+
+.robot-shin {
+    position: absolute;
+    top: 66px;
+    left: 7px;
+    width: 22px;
+    height: 54px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #293f52, #d2e6f0, #435c70);
+    border: 1px solid #91b9ca;
+}
+
+.robot-foot {
+    position: absolute;
+    top: 113px;
+    left: 0;
+    width: 38px;
+    height: 17px;
+    border-radius: 8px 12px 5px 5px;
+    background: linear-gradient(90deg, #172d3e, #b4d1df, #334c5f);
+    border: 1px solid #9bc5d7;
+}
+
+.robot-shadow {
+    position: absolute;
+    bottom: -2px;
+    left: 5px;
+    width: 140px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 195, 255, .2);
+    filter: blur(9px);
+}
+
+/* ==========================================
+   WAITER TRAY AND DRINKS
+========================================== */
+
+.robot-tray {
+    position: absolute;
+    z-index: 10;
+    top: 175px;
+    left: 0;
+    width: 145px;
+    height: 60px;
+    transform: translateZ(35px) rotateX(4deg);
+    animation: trayBalance .65s ease-in-out infinite alternate;
+}
+
+@keyframes trayBalance {
+    from {
+        transform: translateZ(35px) rotateX(4deg) rotateZ(-1deg);
+    }
+
+    to {
+        transform: translateZ(35px) rotateX(4deg) rotateZ(1deg);
+    }
+}
+
+.tray-plate {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    width: 145px;
+    height: 13px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f4fdff, #6d8798 55%, #263d50);
+    border: 1px solid #d3f6ff;
+    box-shadow: 0 5px 9px rgba(0, 0, 0, .45);
+}
+
+.cold-drink {
+    position: absolute;
+    top: 1px;
+    width: 29px;
+    height: 36px;
+    border: 1px solid rgba(205, 248, 255, .85);
+    border-radius: 5px 5px 8px 8px;
+    background: linear-gradient(90deg, #00a8d9, #8cf4ff 45%, #0475b0);
+    box-shadow: inset 0 0 9px rgba(255, 255, 255, .45), 0 0 9px rgba(0, 195, 255, .35);
+}
+
+.drink-one {
+    left: 26px;
+}
+
+.drink-two {
+    left: 68px;
+    background: linear-gradient(90deg, #d68c1b, #fff0a4, #bc5a0d);
+}
+
+.cold-drink i {
+    position: absolute;
+    top: -13px;
+    left: 12px;
+    width: 2px;
+    height: 17px;
+    background: #e7fbff;
+    transform: rotate(8deg);
+}
+
+.cold-drink span {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: 8px;
+    height: 5px;
+    background: rgba(255, 255, 255, .45);
+    border-radius: 3px;
+}
+
+.drink-cup {
+    position: absolute;
+    top: 8px;
+    left: 108px;
+    width: 23px;
+    height: 28px;
+    border-radius: 4px 4px 7px 7px;
+    background: linear-gradient(90deg, #e5faff, #9ce8f8, #fff);
+    border: 1px solid #fff;
+}
+
+.drink-cup i {
+    position: absolute;
+    top: -12px;
+    left: 10px;
+    height: 15px;
+    width: 2px;
+    background: #ffedb1;
+}
+
+/* Snacks */
+
+.snack-bowl {
+    position: absolute;
+    top: 12px;
+    left: 28px;
+    width: 55px;
+    height: 26px;
+    border-radius: 5px 5px 24px 24px;
+    background: linear-gradient(180deg, #ffdb85, #a64c17);
+    border: 1px solid #ffe7a6;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.snack-bowl span {
+    width: 10px;
+    height: 14px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: #f6b83f;
+    box-shadow: 0 0 5px #ffc85b;
+}
+
+.snack-box {
+    position: absolute;
+    top: 7px;
+    left: 93px;
+    width: 40px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f8d18a;
+    border-radius: 5px;
+    color: #fff4d5;
+    background: linear-gradient(135deg, #a94d22, #4c1d15);
+    font-size: 6px;
+    font-weight: 900;
+}
+
+/* ==========================================
+   TEXT AND NAVIGATION
+========================================== */
+
+.finale-welcome-text {
+    position: absolute;
+    z-index: 7;
+    top: 17%;
+    left: 50%;
+    width: 90%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, .9);
+}
+
+.finale-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #a6edff;
+    font-size: clamp(8px, 1.1vw, 12px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.finale-welcome-text h1 {
+    margin: 15px 0 8px;
+    color: #f1fbff;
+    font-size: clamp(25px, 5vw, 65px);
+    font-weight: 1000;
+    letter-spacing: 3px;
+    line-height: 1.1;
+}
+
+.finale-welcome-text h1 span {
+    display: block;
+    margin-top: 7px;
+    color: #69eaff;
+    text-shadow: 0 0 15px #00bfff, 0 0 35px rgba(0, 191, 255, .7);
+}
+
+.finale-welcome-text p {
+    color: #d6f4ff;
+    font-size: clamp(8px, 1vw, 11px);
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.finale-bottom-decoration {
+    position: absolute;
+    z-index: 8;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: 95%;
+    color: #c9f5ff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 12px #00bfff;
+}
+
+.service-status {
+    padding: 5px 9px;
+    border: 1px solid rgba(60, 255, 190, .45);
+    border-radius: 20px;
+    color: #65ffc2;
+    background: rgba(0, 40, 30, .5);
+}
+
+.finale-enter-button,
+.finale-return-button {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    bottom: 35px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 23px;
+    border: 1px solid rgba(111, 229, 255, .65);
+    border-radius: 30px;
+    color: #e8fbff;
+    background: rgba(1, 22, 40, .8);
+    box-shadow: 0 0 25px rgba(0, 190, 255, .28);
+    backdrop-filter: blur(12px);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.finale-enter-button {
+    animation: buttonGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    50% {
+        box-shadow: 0 0 35px rgba(0, 190, 255, .65);
+    }
+}
+
+.finale-return-button {
+    top: 20px;
+    bottom: auto;
+    font-size: 9px;
+    padding: 9px 15px;
+}
+
+.finale-mode-indicator {
+    position: absolute;
+    z-index: 25;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 12px #00bfff;
+    pointer-events: none;
+}
+
+.finale-mode-indicator>span {
+    display: inline-block;
+    background: #8b9aa5;
+    box-shadow: none;
+}
+
+.finale-mode-indicator>span.status-live {
+    background: #25ffae;
+    box-shadow: 0 0 12px #25ffae;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE ROBOTS
+========================================== */
+
+@media (max-width: 700px) {
+    .finale-image {
+        background-position: center center;
+    }
+
+    .finale-celebration-video {
+        object-fit: cover;
+    }
+
+    .waiter-robot {
+        transform: scale(.55);
+        bottom: 2%;
+    }
+
+    .robot-2 {
+        transform: scale(.47);
+        bottom: 0;
+    }
+
+    .robot-3 {
+        transform: scale(.42);
+        bottom: -2%;
+    }
+
+    .finale-welcome-text {
+        top: 15%;
+    }
+
+    .finale-welcome-text h1 {
+        font-size: clamp(23px, 8vw, 42px);
+        letter-spacing: 1px;
+    }
+
+    .finale-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .finale-welcome-text p {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .robot-stage-label {
+        top: 60px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .holo-ring-one {
+        width: 95vw;
+        height: 95vw;
+    }
+
+    .holo-ring-two {
+        width: 70vw;
+        height: 70vw;
+    }
+
+    .floating-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .floating-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .finale-bottom-decoration {
+        bottom: 12px;
+        gap: 6px;
+        font-size: 7px;
+        letter-spacing: .6px;
+    }
+
+    .finale-enter-button {
+        bottom: 25px;
+        padding: 11px 15px;
+        font-size: 8px;
+        letter-spacing: .8px;
+    }
+
+    .finale-return-button {
+        top: 55px;
+        padding: 8px 11px;
+        font-size: 8px;
+    }
+
+    .finale-mode-indicator {
+        top: 17px;
+        right: 12px;
+        font-size: 7px;
+        letter-spacing: .7px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .waiter-robot {
+        transform: scale(.48);
+        bottom: -12%;
+    }
+
+    .finale-welcome-text {
+        top: 8%;
+    }
+
+    .finale-welcome-text h1 {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .waiter-robot,
+    .robot-body,
+    .robot-arm,
+    .robot-leg,
+    .robot-tray,
+    .holo-ring,
+    .decoration-orb,
+    .floating-icon {
+        animation-play-state: paused !important;
+    }
+}
+
+/* ==========================================
+   GRAND VIDEO — RESPONSIVE FINAL CELEBRATION
+========================================== */
+
+.finale-video-world {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    background: #020711;
+}
+
+.finale-celebration-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    z-index: 0;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .finale-celebration-video {
+        object-fit: cover;
+        object-position: center center;
+    }
+
+    .waiter-robot-layer {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+    .waiter-robot {
+        transform: scale(.43);
+    }
+
+    .robot-2 {
+        transform: scale(.38);
+    }
+
+    .robot-3 {
+        transform: scale(.34);
+    }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .finale-celebration-video {
+        object-fit: cover;
+    }
+}
+
+/* ==========================================
+   FINAL CELEBRATION — POST VIDEO IDLE MODE
+========================================== */
+
+/* Video ke last frame mein subtle cinematic movement */
+.video-ended .finale-celebration-video {
+    animation: finaleVideoIdle 7s ease-in-out infinite alternate;
+    transform-origin: center center;
+}
+
+@keyframes finaleVideoIdle {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: scale(1.025) translate3d(-3px, -2px, 0);
+    }
+
+    100% {
+        transform: scale(1.015) translate3d(3px, 1px, 0);
+    }
+}
+
+/* Robots ki movement slow aur natural */
+.video-ended .robot-body {
+    animation-duration: 2.8s;
+}
+
+.video-ended .robot-arm {
+    animation-duration: 2.2s;
+}
+
+.video-ended .robot-leg {
+    animation-duration: 2.5s;
+}
+
+.video-ended .robot-tray {
+    animation-duration: 3s;
+}
+
+/* Robot head ka subtle movement */
+.video-ended .robot-head {
+    animation: finaleHeadIdle 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes finaleHeadIdle {
+    0% {
+        transform: translateZ(18px) rotateZ(-2deg);
+    }
+
+    50% {
+        transform: translateZ(18px) rotateZ(2deg);
+    }
+
+    100% {
+        transform: translateZ(18px) rotateZ(-1deg);
+    }
+}
+
+/* Holographic environment continues moving */
+.video-ended .holo-ring-one {
+    animation-duration: 25s;
+}
+
+.video-ended .holo-ring-two {
+    animation-duration: 32s;
+}
+
+.video-ended .decoration-orb {
+    animation-duration: 5s;
+}
+
+.video-ended .floating-icon {
+    animation-duration: 5.5s;
+}
+
+/* =========================================
+   VIDEO END — 10 SECOND IDLE MOVEMENT
+========================================= */
+
+.finale-video-world.video-ended .finale-celebration-video {
+    animation: characterIdleMovement 10s ease-in-out both;
+    transform-origin: center center;
+}
+
+@keyframes characterIdleMovement {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    20% {
+        transform: scale(1.012) translateY(-2px);
+        filter: brightness(1.025);
+    }
+
+    40% {
+        transform: scale(1.006) translateY(1px);
+        filter: brightness(1);
+    }
+
+    60% {
+        transform: scale(1.015) translateY(-1px);
+        filter: brightness(1.02);
+    }
+
+    80% {
+        transform: scale(1.008) translateY(1px);
+        filter: brightness(1);
+    }
+
+    100% {
+        transform: scale(1.012);
+        filter: brightness(1.015);
+    }
+}
+
+/* ==========================================
+   MOBILE — FULL SCREEN FINALE VIDEO
+========================================== */
+
+@media (max-width: 700px) {
+
+    .birthday-finale {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100dvh;
+        overflow: hidden;
+    }
+
+    .finale-video-world {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 100%;
+        min-height: 100%;
+        overflow: hidden;
+        background: #020711;
+    }
+
+    .finale-celebration-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 100%;
+        min-height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+    }
+
+    .video-dark-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .waiter-robot-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+}
+
+/* EXTRA SMALL MOBILE */
+@media (max-width: 380px) {
+    .finale-celebration-video {
+        object-fit: cover;
+        object-position: center center;
+    }
+}
+
+@media (max-width: 700px) {
+    .birthday-finale.video-mode {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        overflow: hidden !important;
+    }
+
+    .finale-video-world.video-visible {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        transform: none !important;
+        overflow: hidden !important;
+    }
+
+    .finale-celebration-video {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+    }
+}
+
+.finale-celebration-video {
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.finale-celebration-video.mobile-video-fade-out {
+    opacity: 0;
+}
+
+.finale-celebration-video.mobile-video-fade-in {
+    opacity: 1;
+}
+
+/* ==========================================
+   MOBILE VIDEO PART TRANSITION
+========================================== */
+
+.mobile-video-stack {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.mobile-video-stack .finale-celebration-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.8s ease-in-out,
+        visibility 0s linear 0.8s;
+}
+
+.mobile-video-stack .finale-celebration-video.mobile-part-visible {
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.8s ease-in-out,
+        visibility 0s;
+}
+
+/* Desktop robot count and positioning */
+.waiter-robot-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Keep mobile video above its background */
+@media (max-width: 700px) {
+    .mobile-video-stack {
+        z-index: 1;
+    }
+
+    .mobile-video-stack .finale-celebration-video {
+        object-fit: cover;
+    }
+}
+
+.waiter-robot-layer {
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.waiter-robot-layer.waiter-robots-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}

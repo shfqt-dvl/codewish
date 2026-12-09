@@ -1,0 +1,1036 @@
+/* =========================================
+   ENTRANCE SCENE — CLEAN RESPONSIVE STYLES
+========================================= */
+
+.entrance-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #020611;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.entrance-scene.scene-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.entrance-video-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #152c47, #020611 75%);
+}
+
+/* Entrance video */
+
+.entrance-gate-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    background: #020611;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Hidden circular gate button */
+
+.gate-lock-hotspot {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: clamp(100px, 13vw, 190px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gate-lock-hotspot:hover,
+.gate-lock-hotspot:focus-visible {
+    border-color: #70e8ff99;
+    outline: none;
+    box-shadow:
+        0 0 18px #38dfff44,
+        inset 0 0 18px #38dfff22;
+}
+
+.gate-access-hint {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    bottom: 7%;
+    width: max-content;
+    max-width: 90%;
+    transform: translateX(-50%);
+    color: #b7eaff;
+    font: 10px Orbitron, sans-serif;
+    letter-spacing: .16em;
+    text-align: center;
+    text-shadow: 0 0 12px #24bfff;
+    pointer-events: none;
+    animation: access-hint-pulse 2s ease-in-out infinite;
+}
+
+.gate-access-hint span {
+    color: #62ffc5;
+    margin-right: 7px;
+    text-shadow: 0 0 10px #62ffc5;
+}
+
+@keyframes access-hint-pulse {
+    50% {
+        opacity: .5;
+    }
+}
+
+/* Video progress */
+
+.entrance-progress {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    bottom: 4%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: min(360px, 78%);
+    transform: translateX(-50%);
+    color: #b8eaff;
+    font: 9px Orbitron, sans-serif;
+    letter-spacing: .12em;
+    text-align: center;
+    pointer-events: none;
+}
+
+.entrance-progress-track {
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #b8eaff33;
+    box-shadow: 0 0 10px #25cfff33;
+}
+
+.entrance-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #69e5ff;
+    box-shadow: 0 0 12px #36dfff;
+    transition: width .12s linear;
+}
+
+.entrance-progress small {
+    color: #82cce8;
+    font-size: 7px;
+    letter-spacing: .1em;
+}
+
+/* =========================================
+   SECURITY MODAL
+========================================= */
+
+.security-modal-overlay {
+    position: absolute;
+    z-index: 30;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #010713bb;
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+.security-modal {
+    position: relative;
+    width: min(420px, 100%);
+    max-height: min(90%, 650px);
+    overflow-y: auto;
+    padding: 38px 34px 28px;
+    border: 1px solid #58dfff77;
+    border-radius: 15px;
+    background:
+        linear-gradient(145deg, #102b45f5, #061321f7 70%);
+    box-shadow:
+        0 0 35px #1cbfff33,
+        inset 0 0 25px #2acfff0c;
+    color: #eafaff;
+    text-align: center;
+    animation: security-modal-enter .35s ease both;
+}
+
+@keyframes security-modal-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.security-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #8bdfff55;
+    border-radius: 50%;
+    background: #0a2034;
+    color: #bcefff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.security-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 17px;
+    place-items: center;
+    border: 1px solid #65e5ff99;
+    border-radius: 50%;
+    background: #0a3450;
+    box-shadow: 0 0 22px #24cfff44;
+}
+
+.security-icon span {
+    color: #8ceaff;
+    font-size: 30px;
+}
+
+.security-eyebrow {
+    margin-bottom: 10px;
+    color: #73dfff;
+    font: 9px Orbitron, sans-serif;
+    letter-spacing: .15em;
+}
+
+.security-modal h2 {
+    margin-bottom: 12px;
+    color: #f2fbff;
+    font: 700 24px Orbitron, sans-serif;
+    letter-spacing: .08em;
+}
+
+.security-description {
+    max-width: 310px;
+    margin: 0 auto 25px;
+    color: #a9c7d8;
+    font: 12px/1.7 Inter, sans-serif;
+}
+
+.security-input-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #8ceaff;
+    font: 9px Orbitron, sans-serif;
+    letter-spacing: .14em;
+    text-align: left;
+}
+
+.security-password-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #54cfff77;
+    border-radius: 7px;
+    outline: none;
+    background: #020d1b;
+    color: #f1fcff;
+    font: 13px Inter, sans-serif;
+    letter-spacing: .16em;
+    text-align: center;
+    user-select: text;
+    -webkit-user-select: text;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.security-password-input::placeholder {
+    color: #66879a;
+    font-size: 10px;
+    letter-spacing: .1em;
+}
+
+.security-password-input:focus {
+    border-color: #72e8ff;
+    box-shadow: 0 0 14px #28cfff33;
+}
+
+.security-error {
+    margin-top: 12px;
+    color: #ff777f;
+    font: 10px/1.5 Orbitron, sans-serif;
+}
+
+.security-submit-button {
+    width: 100%;
+    min-height: 47px;
+    margin-top: 19px;
+    border: 1px solid #78eaff;
+    border-radius: 7px;
+    background: linear-gradient(100deg, #0c6b99, #124b7c);
+    color: #f4fcff;
+    font: 700 11px Orbitron, sans-serif;
+    letter-spacing: .12em;
+    cursor: pointer;
+    box-shadow: 0 0 18px #20bfff33;
+    transition: filter .2s, transform .2s, box-shadow .2s;
+}
+
+.security-submit-button:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 24px #20bfff66;
+}
+
+.security-submit-button:active {
+    transform: scale(.98);
+}
+
+.security-footer {
+    margin-top: 18px;
+    color: #64869a;
+    font: 8px Orbitron, sans-serif;
+    letter-spacing: .15em;
+}
+
+/* =========================================
+   PORTAL TRANSITION
+========================================= */
+
+.portal-transition {
+    position: absolute;
+    z-index: 40;
+    inset: 0;
+    overflow: hidden;
+    background: #fff;
+    pointer-events: none;
+}
+
+.portal-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(34vw, 420px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(.05);
+    animation: portal-expand 2s cubic-bezier(.16, .8, .25, 1) forwards;
+    box-shadow: 0 0 45px #7bdfff88;
+}
+
+.portal-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portal-white-flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    animation: portal-whiteout 2s ease forwards;
+}
+
+@keyframes portal-expand {
+    0% {
+        transform: translate(-50%, -50%) scale(.05);
+        border-radius: 50%;
+    }
+
+    65% {
+        transform: translate(-50%, -50%) scale(2.6);
+        border-radius: 50%;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(5);
+        border-radius: 50%;
+    }
+}
+
+@keyframes portal-whiteout {
+
+    0%,
+    55% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .gate-lock-hotspot {
+        width: 145px;
+    }
+
+    .security-modal {
+        width: min(390px, 90%);
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .entrance-scene,
+    .entrance-video-stage {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+    }
+
+    .entrance-video-stage {
+        background:
+            radial-gradient(ellipse at center, #152c47, #020611 78%);
+    }
+
+    .entrance-gate-video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center center;
+    }
+
+    .gate-lock-hotspot {
+        width: clamp(95px, 29vw, 145px);
+    }
+
+    .gate-access-hint {
+        bottom: 8%;
+        font-size: 7px;
+        letter-spacing: .1em;
+    }
+
+    .entrance-progress {
+        bottom: 4%;
+        width: 84%;
+        gap: 6px;
+        font-size: 7px;
+    }
+
+    .entrance-progress small {
+        font-size: 6px;
+    }
+
+    .security-modal-overlay {
+        padding: 16px;
+    }
+
+    .security-modal {
+        width: min(360px, 100%);
+        padding: 34px 22px 23px;
+        border-radius: 12px;
+    }
+
+    .security-icon {
+        width: 49px;
+        height: 49px;
+        margin-bottom: 13px;
+    }
+
+    .security-icon span {
+        font-size: 25px;
+    }
+
+    .security-eyebrow {
+        font-size: 8px;
+    }
+
+    .security-modal h2 {
+        font-size: 20px;
+    }
+
+    .security-description {
+        margin-bottom: 20px;
+        font-size: 11px;
+    }
+
+    .security-password-input {
+        height: 45px;
+        font-size: 12px;
+    }
+
+    .security-submit-button {
+        min-height: 45px;
+        font-size: 10px;
+    }
+
+    .portal-image {
+        width: min(65vw, 300px);
+    }
+}
+
+/* Short landscape phones */
+
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+    .gate-access-hint {
+        bottom: 3%;
+    }
+
+    .security-modal {
+        max-height: 94%;
+        padding: 20px 28px 16px;
+    }
+
+    .security-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 8px;
+    }
+
+    .security-description {
+        margin-bottom: 12px;
+    }
+
+    .security-password-input {
+        height: 39px;
+    }
+
+    .security-submit-button {
+        min-height: 39px;
+        margin-top: 12px;
+    }
+}
+
+/* FIX: FULL-SCREEN ENTRANCE VIDEO ON MOBILE */
+
+@media (max-width: 600px) {
+    .entrance-scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .entrance-video-stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .entrance-gate-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+}
+
+/* Add this block at the VERY END of your existing EntranceScene.css.
+   It intentionally overrides the old mobile object-fit: cover rule. */
+
+/* Hidden on desktop so the desktop composition remains unchanged. */
+.entrance-video-backdrop {
+    display: none;
+}
+
+/* Preserve the existing desktop video zoom. */
+.entrance-gate-video {
+    transform: scale(calc(1 + var(--video-progress, 0) * 0.22));
+}
+
+@media (max-width: 600px) {
+
+    .entrance-scene,
+    .entrance-video-stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        min-height: 100%;
+        overflow: hidden;
+    }
+
+    .entrance-video-stage {
+        display: grid;
+        place-items: center;
+        isolation: isolate;
+        background: #020611;
+    }
+
+    /* Same entrance footage fills the phone behind the clear full-frame video. */
+    .entrance-video-backdrop {
+        position: absolute;
+        z-index: 0;
+        inset: -8%;
+        display: block;
+        width: 116%;
+        height: 116%;
+        object-fit: cover;
+        object-position: center center;
+        filter: blur(18px) brightness(.43) saturate(.82);
+        opacity: .9;
+        transform: scale(1.04);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    /* Entire 16:9 frame remains visible, including BOTH armed robots. */
+    .entrance-gate-video {
+        position: relative;
+        z-index: 1;
+        inset: auto;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center center;
+        background: transparent;
+        transform: scale(calc(1 + var(--video-progress, 0) * 0.06));
+        transform-origin: center center;
+    }
+
+    .gate-lock-hotspot {
+        z-index: 5;
+    }
+
+    .gate-access-hint,
+    .entrance-progress {
+        z-index: 6;
+    }
+}
+
+/* Append at the VERY END of EntranceScene.css. Desktop remains unchanged. */
+.mobile-gate-guards {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .mobile-gate-guards {
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+        display: block;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .mobile-gate-robot {
+        position: absolute;
+        top: 50%;
+        width: auto;
+        height: clamp(145px, 24vh, 205px);
+        max-width: 27vw;
+        object-fit: contain;
+        opacity: .96;
+        filter: drop-shadow(0 0 7px #55cfff66) drop-shadow(0 9px 9px #000b) brightness(.88) saturate(.9);
+        transform: translateY(-43%);
+        transform-origin: 50% 80%;
+        animation: mobile-guard-idle 3.8s ease-in-out infinite;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .mobile-gate-robot-left {
+        left: 1%;
+        animation-delay: -.8s;
+    }
+
+    .mobile-gate-robot-right {
+        right: 1%;
+        animation-delay: -2.1s;
+    }
+
+    @keyframes mobile-guard-idle {
+
+        0%,
+        100% {
+            transform: translateY(-43%) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(calc(-43% - 3px)) rotate(.7deg);
+        }
+    }
+
+    /* Keep the existing hidden gate button clickable above the robots. */
+    .gate-lock-hotspot {
+        z-index: 5;
+    }
+}
+
+@media (max-width: 380px) {
+    .mobile-gate-robot {
+        height: clamp(130px, 21vh, 165px);
+        max-width: 26vw;
+    }
+}
+
+/* =========================================
+   MOBILE FULL SCREEN GATE + ONLY 2 GUARDS
+========================================= */
+
+.mobile-gate-guards {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .entrance-scene,
+    .entrance-video-stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    /* Fill the complete mobile screen.
+       Center crop hides the original video guards. */
+    .entrance-gate-video {
+        position: absolute;
+        inset: 0;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+    }
+
+    /* Only our two replacement robots */
+    .mobile-gate-guards {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: block;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .mobile-gate-robot {
+        position: absolute;
+        top: auto;
+        bottom: 29%;
+
+        height: clamp(145px, 23vh, 195px);
+        width: auto;
+        max-width: 27vw;
+
+        object-fit: contain;
+        opacity: .98;
+
+        filter:
+            drop-shadow(0 3px 3px #000) drop-shadow(0 0 7px #55cfff66) brightness(.85) saturate(.9);
+
+        transform-origin: 50% 90%;
+        will-change: transform;
+    }
+
+    .mobile-gate-robot-left {
+        left: 1%;
+        animation: guard-left-patrol 4s ease-in-out infinite;
+    }
+
+    .mobile-gate-robot-right {
+        right: 1%;
+        animation: guard-right-patrol 4s ease-in-out infinite;
+    }
+
+    @keyframes guard-left-patrol {
+
+        0%,
+        100% {
+            transform: translateX(0) rotate(0deg);
+        }
+
+        50% {
+            transform: translateX(5px) rotate(.5deg);
+        }
+    }
+
+    @keyframes guard-right-patrol {
+
+        0%,
+        100% {
+            transform: translateX(0) rotate(0deg);
+        }
+
+        50% {
+            transform: translateX(-5px) rotate(-.5deg);
+        }
+    }
+
+    .gate-lock-hotspot {
+        z-index: 5;
+    }
+
+    .gate-access-hint,
+    .entrance-progress {
+        z-index: 6;
+    }
+}
+
+@media (max-width: 380px) {
+    .mobile-gate-robot {
+        height: 21vh;
+        max-width: 26vw;
+        bottom: 29%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-gate-robot {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   CAMERA LAYER + MOBILE ROBOT SYNC
+========================================= */
+
+.entrance-camera-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.entrance-camera-layer .entrance-gate-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none !important;
+}
+
+.entrance-camera-layer .mobile-gate-guards {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .entrance-camera-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: center center;
+    }
+
+    .entrance-camera-layer .entrance-gate-video {
+        object-fit: cover !important;
+        object-position: center center !important;
+    }
+
+    .entrance-camera-layer .mobile-gate-guards {
+        overflow: hidden;
+    }
+
+    .entrance-camera-layer .mobile-gate-robot {
+        position: absolute;
+        top: auto;
+        bottom: 29%;
+        width: auto;
+        height: clamp(145px, 23vh, 195px);
+        max-width: 27vw;
+        object-fit: contain;
+        transform-origin: 50% 90%;
+        will-change: transform;
+    }
+
+    .entrance-camera-layer .mobile-gate-robot-left {
+        left: 1%;
+        animation: guard-left-patrol 4s ease-in-out infinite;
+    }
+
+    .entrance-camera-layer .mobile-gate-robot-right {
+        right: 1%;
+        animation: guard-right-patrol 4s ease-in-out infinite;
+    }
+}
+
+@media (max-width: 380px) {
+    .entrance-camera-layer .mobile-gate-robot {
+        height: 21vh;
+        max-width: 26vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entrance-camera-layer .mobile-gate-robot {
+        animation: none !important;
+    }
+}
+
+/* FIX: ROBOTS MUST STAY GROUNDED */
+
+.entrance-camera-layer .mobile-gate-robot {
+    animation: none !important;
+    transform: none !important;
+    position: absolute;
+    top: auto !important;
+    bottom: 18% !important;
+    transform-origin: bottom center;
+    object-fit: contain;
+    will-change: auto;
+}
+
+.entrance-camera-layer .mobile-gate-robot-left {
+    left: 1% !important;
+}
+
+.entrance-camera-layer .mobile-gate-robot-right {
+    right: 1% !important;
+}
+
+/* =========================================
+   RESPONSIVE CINEMATIC PORTAL
+========================================= */
+
+.portal-transition {
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #020611;
+    isolation: isolate;
+}
+
+.portal-transition-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(.75);
+    animation: portal-fast-zoom 1.15s cubic-bezier(.12, .8, .2, 1) forwards;
+    will-change: transform, filter;
+}
+
+.portal-white-flash {
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    animation: portal-fast-flash 1.15s ease-out forwards;
+}
+
+@keyframes portal-fast-zoom {
+    0% {
+        transform: scale(.75);
+        filter: brightness(.7) blur(0);
+    }
+
+    35% {
+        transform: scale(1.2);
+        filter: brightness(1.4) blur(1px);
+    }
+
+    70% {
+        transform: scale(2.4);
+        filter: brightness(1.8) blur(3px);
+    }
+
+    100% {
+        transform: scale(4.5);
+        filter: brightness(2.2) blur(8px);
+    }
+}
+
+@keyframes portal-fast-flash {
+
+    0%,
+    70% {
+        opacity: 0;
+    }
+
+    88% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Mobile screen fitting */
+@media (max-width: 600px) {
+    .portal-transition-image {
+        object-fit: cover;
+        object-position: center center;
+        animation-name: portal-mobile-zoom;
+    }
+}
+
+@keyframes portal-mobile-zoom {
+    0% {
+        transform: scale(.85);
+        filter: brightness(.8);
+    }
+
+    40% {
+        transform: scale(1.35);
+        filter: brightness(1.4);
+    }
+
+    75% {
+        transform: scale(2.6);
+        filter: brightness(1.9) blur(2px);
+    }
+
+    100% {
+        transform: scale(5);
+        filter: brightness(2.3) blur(7px);
+    }
+}
