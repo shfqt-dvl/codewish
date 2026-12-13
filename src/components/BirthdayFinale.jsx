@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import "./BirthdayFinale.css";
 
-const IMAGE = "/mudassir-bg.jpg";
+const IMAGE = "/";
 const VIDEO = "/finale2.mp4";
 
 const MOBILE_VIDEO_PART1 = "/grand.mp4";
